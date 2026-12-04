@@ -1,0 +1,34 @@
+# Aegis Security Platform
+
+> Aegis is the verification layer for security findings. It ingests Nuclei, ZAP and generic scanner output, deduplicates findings across tools, verifies each one with deterministic non-destructive checks, and triages with AI that advises but never decides the verdict. Scanners find. Aegis proves.
+
+## What it does
+
+Security scanners produce thousands of findings, many of them false positives or duplicates. Aegis sits after every scanner and before every ticket: it normalises scanner output into one finding per issue, verifies each finding with safe reproducible checks (a GET request, a header read, a certificate inspection, a token decode), and produces an evidence report. Findings are marked verified, refuted or inconclusive. Nothing is silently dropped: inconclusive findings go to a human queue.
+
+## Key features
+
+- Ingests output from Nuclei, OWASP ZAP and generic scanner exports
+- Cross-tool deduplication: one fingerprint per issue, and corroboration by two tools raises the risk score
+- Deterministic, non-destructive verification only. No payloads, no exploitation
+- AI triage layer (OpenAI, Anthropic or Google) writes exploitability reasoning, business impact and remediation, but cannot change a verification status. A transparent heuristic engine covers the same ground offline with no API key
+- Built-in retest loop: fix an issue, re-run verification, and the finding flips to refuted with fresh evidence
+- CLI, API and dashboard interfaces, with 60 tests including live verification against vulnerable and patched targets
+
+## Who it is for
+
+Application security and DevSecOps teams who run scanners and lose expert time re-checking unverified findings by hand.
+
+## Tech stack
+
+Python. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/aegis-security-platform
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
