@@ -1,6 +1,8 @@
 # Core platform: ingestion, verification, reporting are pure stdlib.
 # The web service needs:
 fastapi
+# Pin below 1.46: opentelemetry-api 1.46 breaks FastAPI telemetry (get_logger signature change).
+opentelemetry-api<1.46
 uvicorn[standard]
 python-multipart
 
